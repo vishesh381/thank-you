@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peerstar Referral Form</title>
+    <script src="https://www.google.com/recaptcha/api.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .form-container h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            color: #3498db;
+            margin: 20px 0 10px 0;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        /* Added a red asterisk for required fields */
+        label:after {
+            content: " *";
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 5px rgba(52,152,219,0.3);
+        }
+
+        /* Styling for the validation error state */
+        input:invalid:focus {
+            border-color: #e74c3c;
+        }
+
+        .g-recaptcha {
+            margin: 15px 0;
+        }
+
+        input[type="submit"] {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2980b9;
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+
+    <script>
+        function timestamp() { 
+            var response = document.getElementById("g-recaptcha-response"); 
+            if (response == null || response.value.trim() == "") {
+                var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value);
+                elems["ts"] = JSON.stringify(new Date().getTime());
+                document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems); 
+            } 
+        } 
+        setInterval(timestamp, 500); 
+    </script>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Referral Form</h2>
+
+    <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00Dfj00000Is1uQ" method="POST">
+
+        <input type="hidden" name='captcha_settings' value='{"keyname":"My_Key","fallback":"true","orgId":"00Dfj00000Is1uQ","ts":""}'>
+        <input type="hidden" name="oid" value="00Dfj00000Is1uQ">
+        <input type="hidden" name="retURL" value="https://htmlpreview.github.io/?https://raw.githubusercontent.com/vishesh381/thank-you/main/thankyou.html">
+
+        <div class="section-title">Referring Person Info</div>
+        
+        <label for="ref_name">Your Name</label>
+        <input id="00Nfj000034Vv9R" maxlength="255" name="00Nfj000034Vv9R" type="text" placeholder="Full Name" required />
+
+        <label for="ref_email">Your Email</label>
+        <input id="00Nfj000034VwAM" maxlength="80" name="00Nfj000034VwAM" type="email" placeholder="email@example.com" required />
+
+        <label for="ref_phone">Your Phone Number</label>
+        <input id="00Nfj000034VwAL" maxlength="40" name="00Nfj000034VwAL" type="tel" placeholder="(555) 555-5555" required />
+
+        <label for="ref_rel">Relationship to Peer</label>
+        <select id="00Nfj000034VwAN" name="00Nfj000034VwAN" required>
+            <option value="">--None--</option>
+            <option value="Spouse">Spouse</option>
+            <option value="Significant Other">Significant Other</option>
+            <option value="Parent">Parent</option>
+            <option value="Friend">Friend</option>
+            <option value="Peer">Peer</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <div class="section-title">Peer (Lead) Details</div>
+
+        <label for="first_name">First Name</label>
+        <input id="first_name" maxlength="40" name="first_name" type="text" required />
+
+        <label for="last_name">Last Name</label>
+        <input id="last_name" maxlength="80" name="last_name" type="text" required />
+
+        <label for="dob">Date of Birth</label>
+        <input id="00Nfj000034W6zJ" name="00Nfj000034W6zJ" type="text" placeholder="MM/DD/YYYY" required />
+
+        <label for="peer_phone">Peer's Phone Number</label>
+        <input id="00Nfj000034W05t" maxlength="40" name="00Nfj000034W05t" type="tel" required />
+
+        <label for="city">City</label>
+        <input id="city" maxlength="40" name="city" type="text" required />
+
+        <label for="county">County</label>
+        <select id="00Nfj000034VxPl" name="00Nfj000034VxPl" required>
+            <option value="">--Select County--</option>
+            <option value="Adams">Adams</option>
+            <option value="Allegheny">Allegheny</option>
+            <option value="York">York</option>
+        </select>
+
+        <label for="sub_date">Submission Date</label>
+        <input id="00Nfj000034WFrK" name="00Nfj000034WFrK" type="text" placeholder="MM/DD/YYYY" required />
+
+        <div class="g-recaptcha" data-sitekey="6Lf2g1osAAAAAAyHR-_UJRpNXXgM8WIma4l1XBUQ"></div>
+
+        <input type="submit" name="submit" value="Submit Referral">
+
+        <p class="footer-note">Secure submission powered by Salesforce</p>
+    </form>
+</div>
+
+</body>
+</html>
